@@ -11,6 +11,8 @@ import {
 } from "../components/CarBits";
 import { ImageGallery } from "../components/Lightbox";
 import { CarViewer360 } from "../components/CarViewer360";
+import { AuctionDispatch } from "../components/AuctionDispatch";
+import { getAuctionDispatch } from "../data/auctionDispatches";
 
 type Nav = (r: Route) => void;
 
@@ -41,6 +43,7 @@ export function ArticlePage({ id, navigate }: { id: string; navigate: Nav }) {
     car.images.rear,
     car.images.interior,
   ];
+  const dispatch = getAuctionDispatch(car.id);
   const related = allCars
     .filter((c) => c.id !== car.id && c.decade === car.decade)
     .slice(0, 3);
@@ -83,6 +86,8 @@ export function ArticlePage({ id, navigate }: { id: string; navigate: Nav }) {
             </div>
           ))}
           <CollectorsNote note={car.collectorsNote} />
+
+          {dispatch && <AuctionDispatch dispatch={dispatch} />}
 
           <h3 className="headline text-[1.6rem] text-ink mt-8 mb-4">Gallery</h3>
           <ImageGallery images={galleryImages} />
