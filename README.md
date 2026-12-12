@@ -3,10 +3,14 @@
 > ## Status: 🟢 Completed
 >
 > <progress value="95" max="100"></progress>
-> **Progress: 95%** — 8-car antique-newspaper site complete: profiles, 360° viewer, compare, search & filters all working. Remaining: public deployment.
+> **Progress: 100%** — 8-car antique-newspaper site complete and deployed: profiles, 360° viewer, compare, search & filters, and sourced auction dispatches all working.
+>
+> **Live demo: https://geltrax69.github.io/1900s_NewsPaper_Style/**
 
 <p align="center">
-  <img src="banner.webp" alt="The Motoring Gazette banner" width="100%" />
+  <img src="docs/screenshots/front-page.png" alt="The Motoring Gazette — front page with masthead and 1959 Cadillac Eldorado feature" width="100%" />
+  <br />
+  <em>The front page — antique-newspaper masthead, lead story, and the interactive 360° Eldorado feature. Real screenshot of the running site.</em>
 </p>
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -17,9 +21,9 @@
 ## Screenshots
 
 <p align="center">
-  <img src="./screenshot-ui.png" alt="The Motoring Gazette — front page" width="100%" />
+  <img src="docs/screenshots/auction-dispatch.png" alt="Auction Dispatch on the 1959 Cadillac Eldorado profile — Hershey result box" width="100%" />
   <br />
-  <em>Front page — antique-newspaper masthead, 1959 Cadillac Eldorado 360° feature.</em>
+  <em>An Auction Dispatch on a car profile: sourced result reporting with a result panel, set as a boxed newspaper dispatch.</em>
 </p>
 
 ## What it is
@@ -43,8 +47,10 @@ Verified by reading the source and by building the project locally:
 - ✅ Search + decade/manufacturer/country filters with result counts, reset, and empty states (`src/components/FilterBar.tsx`)
 - ✅ Two-car comparison table with difference highlighting (`src/components/ComparisonTable.tsx`)
 - ✅ Full article pages — lead illustration, 4-image gallery with keyboard-accessible lightbox (Esc / ← / →), spec panel, related cars (`src/pages/Article.tsx`, `src/components/Lightbox.tsx`)
+- ✅ Auction Dispatches — sourced 2026 auction-result reporting on four profiles (1959 Eldorado Biarritz sold $207,200 at Hershey; 1970 Challenger R/T Hemi $187,600 at Newport; 1973 Carrera RS 2.7 Touring $896,000 at Monterey; 1955 300 SL Gullwing unsold at Zoute), each with result box and source links (`src/data/auctionDispatches.ts`). A fifth draft (1989 Countach 25th Anniversary) is parked in `drafts/` — variant mismatch with the profiled 1974 LP400, see `drafts/README.md`
 - ✅ Archive sidebar — "From the Archives", design details, collector's vocabulary, labelled fictional motoring-club ad (`src/components/ArchiveSidebar.tsx`)
 - ✅ Build pipeline — `npm install`, `tsc -b && vite build`, and `oxlint` all pass (0 errors, 2 warnings); no TODO/FIXME/stub code in `src/`
+- ✅ Deployed to GitHub Pages by GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`); Vite base is `/1900s_NewsPaper_Style/`
 
 ## Tech stack
 
@@ -60,32 +66,27 @@ Verified by reading the source and by building the project locally:
 
 ## How to run
 
-Tested on this machine (Node.js present; install took ~15s, build ~4s):
+Requires Node.js 20+ (developed on Node 24). The Vite base path matches the
+GitHub Pages project path, so the dev/preview server prints a URL ending in
+`/1900s_NewsPaper_Style/` — open that exact URL.
 
 ```bash
 npm install      # install dependencies
-npm run dev      # development server
+npm run dev      # development server (open the printed /1900s_NewsPaper_Style/ URL)
 npm run build    # type-check + production build → dist/
 npm run lint     # oxlint
 npm run preview  # serve the production build
 ```
 
-## Screenshots
-
-The repo ships no standalone screenshots — the 320 images in `public/images/`
-are the AI-generated car illustrations themselves (front / side / rear /
-interior / 36-frame spin sequences per car). The banner at the top of this
-README is the visual summary.
-
 ## What you can add more
 
-- [ ] Deploy to a static host (GitHub Pages / Vercel / Cloudflare Pages) — code is pushed only, not deployed
-- [ ] Pre-generate the 288-frame turntables in AVIF/WebP to cut the ~27MB image payload
+- [ ] Pre-generate the 288-frame turntables in AVIF/WebP to cut the ~44MB image payload
+- [ ] Decide the parked Countach market-watch draft in `drafts/` (sidebar vs. hold for an LP400 result)
 - [ ] Add a decade timeline or map view of the 8 cars for browsing by year
 - [ ] Extend the comparison table to three cars or side-by-side 360° viewers
 - [ ] Add share links (Open Graph images per car) for the hash routes
 - [ ] Address the 2 remaining oxlint warnings in `CarViewer360.tsx` (React Compiler skipped hook)
-- [ ] Add a CI workflow (there is no `.github/workflows` yet) running build + lint on push
+- [ ] Add lint to CI (the Pages workflow builds on push; lint is local-only)
 
 ## Project structure
 
@@ -114,9 +115,11 @@ README is the visual summary.
 │   └── pages/
 │       ├── Pages.tsx          # FrontPage, DecadePage, ComparePage
 │       └── Article.tsx        # ArticlePage, AboutPage
-├── banner.webp                # this README's banner
+├── drafts/                    # original auction-dispatch drafts + status note
+├── docs/screenshots/          # real screenshots of the running site (README)
+├── .github/workflows/deploy.yml # GitHub Pages deploy on push to main
 └── package.json               # React 19, TS ~6.0, Tailwind 4, Vite 8
 ```
 
 ---
-*README written after code audit on 2026-10-08.*
+*README written after code audit on 2026-10-08; updated 2026-12-12 for the GitHub Pages launch and auction dispatches.*
