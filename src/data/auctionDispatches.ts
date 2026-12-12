@@ -2,11 +2,20 @@
    Sourced auction-result reporting appended to the matching car profile.
    Each dispatch reports a real sale of the exact variant the Gazette
    profiles; figures and provenance are taken from the cited sources.
+   The one exception is the Countach market-watch sidebar: it reports a
+   different variant (1989 25th Anniversary) from the profiled car
+   (1974 LP400) and is labelled as such wherever it renders.
    Original drafts are preserved in drafts/ in the repository. */
 
 export interface AuctionDispatch {
   /** Car profile id this dispatch belongs to. */
   carId: string;
+  /** "dispatch" (default): exact-variant result for the profiled car.
+   *  "market-watch": a different variant, market context only — must
+   *  carry a variantNote and render with distinct labelling. */
+  kind?: "dispatch" | "market-watch";
+  /** Market-watch only: explicit different-variant disclaimer. */
+  variantNote?: string;
   headline: string;
   dateline: string;
   paragraphs: string[];
@@ -195,6 +204,57 @@ export const auctionDispatches: AuctionDispatch[] = [
       {
         name: "ConceptCarz — 1973 Porsche 911 RS Carrera auction history",
         url: "https://www.conceptcarz.com/profile/400,9921/1973-porsche-911-rs-carrera.aspx",
+      },
+    ],
+  },
+  {
+    carId: "1974-lamborghini-countach-lp400",
+    kind: "market-watch",
+    variantNote:
+      "Different variant — market context only. This sidebar covers the 1989 Countach 25th Anniversary, the late, winged Anniversary car. It is not the 1974 Countach LP400 profiled above, and the result below is not a result for the LP400.",
+    headline: "Market Watch: Zoute Anniversary Countach Brings €517,500",
+    dateline:
+      "Auction intelligence — Bonhams Zoute Grand Prix Sale, 11 October 2026, Knokke-Heist, Belgium",
+    paragraphs: [
+      "Not the Gazette's Countach — but worth noting. At Bonhams' Zoute sale, a 1989 Lamborghini Countach 25th Anniversary from the Keller Brothers Collection sold for €517,500. Rosso Siviglia over Beige leather, one of 657 built, delivered new in Italy — a late, winged car from the far end of the Countach's sixteen-year run, and the room still paid half a million euros for it.",
+      "The sale context is strong. Bonhams' Zoute auction — its 14th year with the Zoute Grand Prix — took €10.2 million across 53 of 72 lots (76% sell-through), with over 800 registered bidders from 36 countries. The Keller Brothers Collection itself, twelve predominantly Italian sports and supercars offered at no reserve, sold out completely for a combined €3,593,750, led by a 1970 Lamborghini Miura P400 S at €1,725,000. Also in the mix: a 1961 Mercedes-Benz 300 SL Roadster at €1.265 million and a 1979 BMW M1 at €437,000. The one that got away: a 1965 AC Cobra 289, estimated €700,000–900,000, went unsold.",
+      "For the Gazette's purposes: the LP400 remains a different proposition — around 150 built, wingless, the Gandini original — but the Anniversary result is a useful data point that the Countach bloodline still commands serious money at the big European sales.",
+    ],
+    resultBox: [
+      {
+        label: "Car",
+        value:
+          "1989 Lamborghini Countach 25th Anniversary, one of 657 built — not the 1974 LP400 profiled above",
+      },
+      {
+        label: "Sale",
+        value:
+          "Bonhams Zoute Grand Prix Sale, 11 October 2026, Knokke-Heist, Belgium",
+      },
+      { label: "Result", value: "Sold, €517,500" },
+      { label: "Colours", value: "Rosso Siviglia over Beige leather" },
+      {
+        label: "Provenance",
+        value: "Keller Brothers Collection; delivered new in Italy",
+      },
+      {
+        label: "Sale context",
+        value:
+          "€10.2 million across 53 of 72 lots (76% sell-through); Keller Brothers Collection sold out for €3,593,750",
+      },
+    ],
+    sources: [
+      {
+        name: "Motorious — Bonhams' Zoute Sale Brings in €10.2 Million",
+        url: "https://www.motorious.com/articles/auction/bonhams-zoute-sale-2026-results-lamborghini-miura-keller-brothers-collection/",
+      },
+      {
+        name: "Old Cars Weekly — Bonhams saw €10.2m ($11.4m) in sales at their Zoute sale",
+        url: "https://www.oldcarsweekly.com/bonhams-zoute-grand-prix-sale-2026-auction-results",
+      },
+      {
+        name: "moto-match — The Quick Spin",
+        url: "https://www.moto-match.com/the-quick-spin-10/",
       },
     ],
   },
