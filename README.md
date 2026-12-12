@@ -6,6 +6,11 @@
 > **Progress: 100%** — 8-car antique-newspaper site complete and deployed: profiles, 360° viewer, compare, search & filters, and sourced auction dispatches all working.
 >
 > **Live demo: https://geltrax69.github.io/1900s_NewsPaper_Style/**
+>
+> Note (2026-12-12): the Pages deploy itself succeeds, but the account's
+> custom domain (`lalitsingh.me`) does not currently point at GitHub Pages,
+> so the canonical URL redirects there and may 404 until the domain/DNS is
+> sorted. The site builds and deploys on every push to `main` regardless.
 
 <p align="center">
   <img src="docs/screenshots/front-page.png" alt="The Motoring Gazette — front page with masthead and 1959 Cadillac Eldorado feature" width="100%" />
