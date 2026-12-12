@@ -31,6 +31,12 @@
   <em>An Auction Dispatch on a car profile: sourced result reporting with a result panel, set as a boxed newspaper dispatch.</em>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/market-watch-countach.png" alt="Market Watch sidebar on the 1974 Countach LP400 profile — 1989 Countach 25th Anniversary result, labelled as a different variant" width="100%" />
+  <br />
+  <em>The Market Watch sidebar on the Countach LP400 profile: the 1989 Anniversary car's Zoute result, double-ruled and labelled "Different Variant" so it never reads as an LP400 result.</em>
+</p>
+
 ## What it is
 
 The Motoring Gazette is a hash-routed single-page app that presents eight
@@ -52,7 +58,7 @@ Verified by reading the source and by building the project locally:
 - ✅ Search + decade/manufacturer/country filters with result counts, reset, and empty states (`src/components/FilterBar.tsx`)
 - ✅ Two-car comparison table with difference highlighting (`src/components/ComparisonTable.tsx`)
 - ✅ Full article pages — lead illustration, 4-image gallery with keyboard-accessible lightbox (Esc / ← / →), spec panel, related cars (`src/pages/Article.tsx`, `src/components/Lightbox.tsx`)
-- ✅ Auction Dispatches — sourced 2026 auction-result reporting on four profiles (1959 Eldorado Biarritz sold $207,200 at Hershey; 1970 Challenger R/T Hemi $187,600 at Newport; 1973 Carrera RS 2.7 Touring $896,000 at Monterey; 1955 300 SL Gullwing unsold at Zoute), each with result box and source links (`src/data/auctionDispatches.ts`). A fifth draft (1989 Countach 25th Anniversary) is parked in `drafts/` — variant mismatch with the profiled 1974 LP400, see `drafts/README.md`
+- ✅ Auction Dispatches — sourced 2026 auction-result reporting on four profiles (1959 Eldorado Biarritz sold $207,200 at Hershey; 1970 Challenger R/T Hemi $187,600 at Newport; 1973 Carrera RS 2.7 Touring $896,000 at Monterey; 1955 300 SL Gullwing unsold at Zoute), each with result box and source links (`src/data/auctionDispatches.ts`). A fifth piece, the 1989 Countach 25th Anniversary (€517,500 at Bonhams Zoute), runs on the 1974 Countach LP400 profile as a clearly labelled "Market Watch · Different Variant" sidebar — market context only, explicitly not an LP400 result. Original drafts preserved in `drafts/`, see `drafts/README.md`
 - ✅ Archive sidebar — "From the Archives", design details, collector's vocabulary, labelled fictional motoring-club ad (`src/components/ArchiveSidebar.tsx`)
 - ✅ Build pipeline — `npm install`, `tsc -b && vite build`, and `oxlint` all pass (0 errors, 2 warnings); no TODO/FIXME/stub code in `src/`
 - ✅ Deployed to GitHub Pages by GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`); Vite base is `/1900s_NewsPaper_Style/`
@@ -86,7 +92,7 @@ npm run preview  # serve the production build
 ## What you can add more
 
 - [ ] Pre-generate the 288-frame turntables in AVIF/WebP to cut the ~44MB image payload
-- [ ] Decide the parked Countach market-watch draft in `drafts/` (sidebar vs. hold for an LP400 result)
+- [x] Decide the parked Countach market-watch draft in `drafts/` — integrated as a labelled market-watch sidebar on the LP400 profile (issue #4); an LP400 result, when one appears, would still be the real prize
 - [ ] Add a decade timeline or map view of the 8 cars for browsing by year
 - [ ] Extend the comparison table to three cars or side-by-side 360° viewers
 - [ ] Add share links (Open Graph images per car) for the hash routes
